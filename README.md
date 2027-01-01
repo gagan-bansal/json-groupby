@@ -16,7 +16,7 @@ var groupBy = require('json-groupby')
 var group = groupBy(array, properties [, collect])
 ```
 * **array**  Array of JSON objects
-* **properties**  Array JSON properties' path like `address.city` or lookup object
+* **properties**  A single property path such as `address.city`, or an array of property paths and lookup objects. For example, `groupBy(items, 'color')` is equivalent to `groupBy(items, ['color'])`.
 
   **lookup**
   ```
