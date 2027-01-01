@@ -4,6 +4,7 @@ var propertyAt = require('./property-value.js')
 function groupBy(items, properties, collect) {
   // TODO argument validation
   if (arguments.length < 2) return arr;
+  if (typeof properties === 'string') properties = [properties];
   var groups = _groupBy(items, properties);
   // collect other properties values in array
   if (collect && collect.length > 0)

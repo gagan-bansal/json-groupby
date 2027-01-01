@@ -70,6 +70,16 @@ var vendors = [{
 }]
 
 describe('groupBy: ', function() {
+  it('accepts a single property as a string', function() {
+    expect(groupBy(products, 'color')).to.deep.equal(groupBy(products, ['color']));
+  });
+
+  it('accepts a dotted string path with collected properties', function() {
+    expect(groupBy(products, 'vendor.name', ['id'])).to.deep.equal(
+      groupBy(products, ['vendor.name'], ['id'])
+    );
+  });
+
 
   it('single property', function() {
     expect(groupBy(products, ['color'], ['id'])).to.deep.equal(
